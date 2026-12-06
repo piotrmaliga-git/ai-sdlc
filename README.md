@@ -34,7 +34,7 @@ Evaluators are scenario-based checks, not agent runners. They inspect artifacts 
 
 ## MCP server catalog
 
-The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures Playwright, Chrome DevTools, and Nx.
+The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures Playwright and Chrome DevTools (version-pinned).
 
 | Server | Use in AI SDLC | Setup |
 |---|---|---|
@@ -42,9 +42,13 @@ The catalog below covers the server types relevant to these workflows. The share
 | [Pylance Python support](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | VS Code extension; Pylance is not an MCP server and is not bundled by the plugin. |
 | [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Bundled by the plugin; requires Node.js 20+ and a browser. |
 | [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Bundled by the plugin; requires Node.js LTS, npm, and Chrome. |
-| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Bundled by the plugin; requires an Nx workspace (Nx 21.4+). This repository is not an Nx workspace. |
+| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Optional, not bundled; add manually to a project's MCP configuration (`npx nx mcp`). Requires an Nx workspace (Nx 21.4+). This repository is not an Nx workspace. |
 
 No Python MCP server is currently specified; Pylance is available as VS Code language support, not as an MCP server. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
+
+## Project documents the agents expect
+
+The Orchestrator and Executor agents (and the `commit-changes` skill) refer to project-specific documents such as `docs/implementation-plan.md` and `docs/technical/technical-requirements.md`. These are **not included in this repository**; supply them in the target project. When they are missing, the agents are instructed to report it and continue from the user's request and the repository's own conventions.
 
 ## Getting started
 
@@ -63,7 +67,7 @@ uv run --with pytest --with pyyaml python -m pytest tests -q
 
 Run one suite by replacing `tests` with `tests\agents` or `tests\skills`. These self-tests validate the evaluator code and scenarios; they do not launch Copilot or execute an agent or skill scenario.
 
-The [CI workflow](.github/workflows/skill-tests.yml) runs the self-tests on pull requests targeting `main` and on manual dispatch.
+The [CI workflow](.github/workflows/skill-tests.yml) runs the self-tests on pushes to `main`, on pull requests targeting `main`, and on manual dispatch.
 
 ## Run an evaluation scenario
 

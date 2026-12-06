@@ -14,4 +14,4 @@ When asked to commit changes:
 5. Include any trailers the user or the runtime requires (for example `Co-authored-by:`) and let the local `commit-msg` hook validate each message when configured. Do not bypass the hook.
 6. Verify the commit contents and that unrelated staged and unstaged changes remain intact. Do not push unless explicitly requested.
 
-The Commitlint dependencies and local hook are to be added when the application and package manifest are scaffolded, as described in `docs/technical/technical-requirements.md`.
+If the target project documents Commitlint setup (for example in `docs/technical/technical-requirements.md`), follow it. Otherwise the Commitlint dependencies and local hook may not be installed yet; still write conforming messages and do not add tooling unless asked.

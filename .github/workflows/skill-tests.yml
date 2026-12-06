@@ -3,6 +3,8 @@ name: Agent and skill evaluator checks
 run-name: Agent and skill checks for ${{ github.event.pull_request.title || github.ref_name }}
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,4 +30,4 @@ jobs:
           version: "0.13.12"
           python-version: "3.15.2"
       - name: Run agent and skill evaluator tests
-        run: uv run --no-project --with pytest==9.2.0 --with pyyaml==6.0.4 python -m pytest tests -q
+        run: uv run --no-project --with pytest==9.2.0 --with pyyaml==6.0.4 python -m pytest plugin/test_plugin.py tests -q

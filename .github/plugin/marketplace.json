@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "ai-sdlc",
-      "description": "AI SDLC agents, skills, and GitHub, Playwright, Chrome DevTools, and Nx MCP configuration.",
+      "description": "AI SDLC agents, skills, and GitHub, Playwright, and Chrome DevTools MCP configuration.",
       "version": "1.0.0",
       "source": "./plugin"
     },
@@ -16,7 +16,7 @@
       "source": {
         "source": "github",
         "repo": "microsoft/TokenEconomizer",
-        "ref": "main",
+        "ref": "7993da53b42288263e2837c96707a2fc30f90066",
         "path": "plugin"
       }
     }
