@@ -26,10 +26,24 @@ The skills provide focused guidance for common development workflows:
 
 Evaluators are scenario-based checks, not agent runners. They inspect artifacts and identify items that need human review; they do not prove that Copilot loaded a particular agent or skill, performed a delegation, or ran a reported command.
 
+## MCP server catalog
+
+The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the others are optional and can be provided by your editor or user configuration.
+
+| Server | Use in AI SDLC | Setup |
+|---|---|---|---|
+| [GitHub MCP server](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | Shared configuration; authentication and policy approval may be needed. |
+| [Pylance MCP server](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | Optional; provided by the Pylance extension in supported VS Code environments. |
+| [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Optional; Node.js 20+ and a browser. |
+| [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Optional; Node.js LTS, npm, and Chrome. |
+| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Optional; Nx Console or a separately configured Nx MCP server. This repository is not an Nx workspace. |
+
+This is the project's current MCP catalog; no additional servers are specified. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
+
 ## Getting started
 
 1. Open this repository in a GitHub Copilot environment that supports repository agents and skills.
-2. Confirm the relevant agent or skill is available in that environment before using it.
+2. Confirm the relevant agent or skill is available, and check that the GitHub MCP server connects if your task needs GitHub context.
 3. Give the agent a clearly scoped task. For delegated implementation, the Orchestrator coordinates the work and the Executor handles the approved implementation handoff.
 4. Review the resulting changes, execution trace, and validation evidence. Agent or skill guidance does not replace code review or project-specific acceptance checks.
 
