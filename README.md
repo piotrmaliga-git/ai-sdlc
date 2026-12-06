@@ -1,29 +1,63 @@
 # AI SDLC
 
-Reusable GitHub Copilot agents, skills, and scenario-based evaluator tests for AI-assisted software development. This repository contains the guidance and test harnesses; it is not an application project and does not include a product implementation.
+Reusable GitHub Copilot agents, skills, and scenario-based evaluators for AI-assisted software development.
 
-## Repository contents
+This repository provides workflow guidance and test harnesses—not a software product or application. Use the agents to coordinate and implement scoped work, the skills for repeatable development tasks, and the evaluators to inspect the artifacts produced in controlled scenarios.
 
-- [Copilot agents](.github/agents/): Orchestrator coordinates implementation work, and Executor carries out an approved, scoped task.
-- [Copilot skills](.github/skills/): Reusable workflows for Git branching, commits and pushes, pull request descriptions, and Playwright E2E and screenshot evidence.
-- [Agent evaluator tests](tests/agents/README.md): Scenarios and artifact checks for the Orchestrator and Executor.
-- [Skill evaluator tests](tests/skills/README.md): Scenarios and artifact checks for the skills.
-- [CI workflow](.github/workflows/skill-tests.yml): Runs the evaluator self-tests on pull requests targeting `main` and on manual dispatch.
+## What’s included
 
-## Run evaluator self-tests
+### Agents
 
-Install Git, Python 3.9 or newer, and [uv](https://docs.astral.sh/uv/getting-started/installation/). Node.js and npm are additionally needed for the push-changes skill scenario.
+- [Orchestrator](.github/agents/orchestrator.agent.md) coordinates substantial implementation requests: clarifies requirements, plans and delegates bounded work, integrates results, and reports verified evidence.
+- [Executor](.github/agents/executor.agent.md) implements an approved handoff, runs focused checks, and reports changes and results back to the Orchestrator.
 
-From the repository root, run all evaluator self-tests:
+### Skills
+
+The skills provide focused guidance for common development workflows:
+
+- **Git:** [branch naming](.github/skills/git/branch-naming/SKILL.md), [commits](.github/skills/git/commit-changes/SKILL.md), and [pushing changes](.github/skills/git/push-changes/SKILL.md).
+- **GitHub:** [pull request descriptions](.github/skills/github/pull-request-description/SKILL.md), including use of the repository’s PR template and verified validation evidence.
+- **Playwright:** [E2E tests](.github/skills/playwright/e2e/SKILL.md) and [screenshot evidence](.github/skills/playwright/screenshot-evidence/SKILL.md), following the project’s documented testing and visual-review requirements.
+
+### Evaluators
+
+- [Agent evaluators](tests/agents/README.md) cover Executor and Orchestrator scenarios, including scoped implementation, information requests, and delegation.
+- [Skill evaluators](tests/skills/README.md) cover task-specific workflows and evaluate observable outputs in disposable repositories.
+
+Evaluators are scenario-based checks, not agent runners. They inspect artifacts and identify items that need human review; they do not prove that Copilot loaded a particular agent or skill, performed a delegation, or ran a reported command.
+
+## Getting started
+
+1. Open this repository in a GitHub Copilot environment that supports repository agents and skills.
+2. Confirm the relevant agent or skill is available in that environment before using it.
+3. Give the agent a clearly scoped task. For delegated implementation, the Orchestrator coordinates the work and the Executor handles the approved implementation handoff.
+4. Review the resulting changes, execution trace, and validation evidence. Agent or skill guidance does not replace code review or project-specific acceptance checks.
+
+## Run the evaluator self-tests
+
+Install Git, Python 3.9 or newer, and [uv](https://docs.astral.sh/uv/getting-started/installation/). From the repository root, run all automated evaluator self-tests:
 
 ```powershell
 uv run --with pytest --with pyyaml python -m pytest tests -q
 ```
 
-To run only one suite, use `tests\agents` or `tests\skills` in place of `tests`.
+Run one suite by replacing `tests` with `tests\agents` or `tests\skills`. These self-tests validate the evaluator code and scenarios; they do not launch Copilot or execute an agent or skill scenario.
+
+The [CI workflow](.github/workflows/skill-tests.yml) runs the self-tests on pull requests targeting `main` and on manual dispatch.
 
 ## Run an evaluation scenario
 
-The evaluator guides explain how to prepare a disposable fixture, run an agent or skill in its intended runtime, and evaluate the resulting artifacts. Start with the [agent evaluator guide](tests/agents/README.md) or [skill evaluator guide](tests/skills/README.md). Use a new disposable directory for each run.
+To evaluate an actual agent or skill attempt, follow the corresponding guide:
 
-Passing automated checks does not prove that Copilot loaded an agent or skill, performed the requested delegation, or ran the reported validation. Review the execution trace and each scenario's manual-review requirements before treating an evaluation as successful.
+- [Agent evaluation guide](tests/agents/README.md)
+- [Skill evaluation guide](tests/skills/README.md)
+
+Each guide explains how to prepare a **new disposable repository**, run the scenario in the intended Copilot environment, and evaluate its output. Use a fresh fixture for each attempt. The push-changes scenario has additional Node.js/npm requirements and uses a local fixture remote; follow its guide and do not run it against a real checkout.
+
+An automatic pass is not, by itself, a successful evaluation. Review the generated `manual_review` items and execution trace before drawing conclusions. In particular, the current Playwright scenarios check that the missing-application limitation is reported; they do not test a running product UI.
+
+## Scope and limitations
+
+- This repository contains reusable instructions and evaluator tests, not an application implementation.
+- Scenario checks focus on observable artifacts and expected blocker handling. Human review is required for behavior that cannot be established from those artifacts.
+- Evaluator results should be treated as evidence for a specific scenario and run, not as a general guarantee of agent quality or runtime discovery.
