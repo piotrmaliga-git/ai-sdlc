@@ -6,7 +6,41 @@ The ai-sdlc marketplace also lists [Microsoft TokenEconomizer](https://github.co
 
 ## Install from the marketplace
 
-Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli), then register the GitHub-hosted marketplace once and install the plugin:
+You need [Git](https://git-scm.com/install/) and a GitHub account with Copilot access. Install GitHub Copilot CLI for your operating system, then sign in and install the plugin using the shared steps below. No local ai-sdlc checkout is needed.
+
+### 1. Install Copilot CLI
+
+Skip this step if `copilot --version` already works.
+
+**Windows:** In PowerShell, use WinGet:
+
+```powershell
+winget install GitHub.Copilot
+```
+
+Open a new PowerShell window after installation.
+
+**Linux:** In a terminal with `curl` and `bash` installed, run:
+
+```bash
+curl -fsSL https://gh.io/copilot-install | bash
+```
+
+**macOS:** In a terminal with [Homebrew](https://brew.sh/) installed, run:
+
+```bash
+brew install --cask copilot-cli
+```
+
+Check `copilot --version` in your terminal. If the command is not found, follow the [official CLI installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) for alternative installation methods and setup.
+
+### 2. Sign in
+
+Run `copilot`, enter `/login`, and follow the sign-in prompts. Enter `/exit` to return to your terminal. If you are already signed in, you can skip login.
+
+### 3. Install the plugin
+
+Run these commands separately in PowerShell on Windows or a terminal on Linux or macOS:
 
 ```bash
 copilot plugin marketplace add piotrmaliga-git/ai-sdlc
@@ -14,7 +48,9 @@ copilot plugin install ai-sdlc@ai-sdlc-marketplace
 copilot plugin list
 ```
 
-You can run these commands while in your own project; no local ai-sdlc checkout is needed. Start a new Copilot session after installing or updating the plugin.
+Confirm that `ai-sdlc` appears in the list. You can run these commands from your own project. Start a new Copilot session after installing or updating the plugin, then use `/env` to inspect loaded components.
+
+### Troubleshooting and optional plugins
 
 To install TokenEconomizer separately from the same registered marketplace:
 
@@ -24,7 +60,7 @@ copilot plugin install tokeneconomizer@ai-sdlc-marketplace
 
 TokenEconomizer requires Python 3.10+ and runs repository hooks after you trust its source and approve the hooks. Review its [installation guide](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) before enabling it; installing ai-sdlc alone does not install or enable TokenEconomizer.
 
-If an older local `ai-sdlc-marketplace` registration points to a missing checkout, remove it with `copilot plugin marketplace remove ai-sdlc-marketplace` before adding the GitHub-hosted marketplace. If it has an installed marketplace plugin, uninstall that first with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`. To remove the new installation later, use the same uninstall and marketplace removal commands.
+If an older local `ai-sdlc-marketplace` registration points to a missing checkout, try `copilot plugin marketplace remove ai-sdlc-marketplace --force` before adding the GitHub-hosted marketplace. This also uninstalls plugins associated with that marketplace. Continue only if removal succeeds. To remove an installation later, uninstall its plugins with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace` and unregister the marketplace with `copilot plugin marketplace remove ai-sdlc-marketplace`.
 
 ### VS Code
 

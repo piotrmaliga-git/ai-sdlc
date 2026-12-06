@@ -6,14 +6,9 @@ This repository provides workflow guidance and test harnesses—not a software p
 
 ## Install the ai-sdlc plugin
 
-The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and read-only GitHub MCP configuration for supported GitHub Copilot clients. Install it with GitHub Copilot CLI:
+The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and MCP configuration for supported GitHub Copilot clients. Follow the [installation guide for Windows, Linux, and macOS](plugin/README.md#install-from-the-marketplace) to install it from the online marketplace. No local clone is needed.
 
-```bash
-copilot plugin install 'piotrmaliga-git/ai-sdlc:plugin'
-copilot plugin list
-```
-
-Direct installs are deprecated by Copilot CLI. For a marketplace installation that avoids the deprecation warning, see the [plugin installation guide](plugin/README.md). The marketplace also lists TokenEconomizer as an optional, separately installed companion plugin. Start a new Copilot session in your project after installation. The guide also covers troubleshooting, VS Code, the GitHub Copilot app, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
+The guide also covers MCP requirements, troubleshooting, VS Code, the GitHub Copilot app, and project-specific limitations. The marketplace lists TokenEconomizer as an optional, separately installed companion plugin. The evaluation harness remains in this repository rather than being installed by the plugin.
 
 ## What’s included
 
