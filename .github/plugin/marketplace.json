@@ -6,9 +6,19 @@
   "plugins": [
     {
       "name": "ai-sdlc",
-      "description": "AI SDLC agents, skills, and read-only GitHub MCP configuration.",
+      "description": "AI SDLC agents, skills, and GitHub, Playwright, Chrome DevTools, and Nx MCP configuration.",
       "version": "1.0.0",
       "source": "./plugin"
+    },
+    {
+      "name": "tokeneconomizer",
+      "description": "Micro-skills learned per repository, tool pruning of tools a repository never uses, and a failure-loop guard.",
+      "source": {
+        "source": "github",
+        "repo": "microsoft/TokenEconomizer",
+        "ref": "main",
+        "path": "plugin"
+      }
     }
   ]
 }

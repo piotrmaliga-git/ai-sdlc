@@ -29,6 +29,22 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(entry["name"], manifest["name"])
                 self.assertEqual(entry["version"], manifest["version"])
                 self.assertEqual((root / entry["source"]).resolve(), PLUGIN)
+                self.assertEqual(
+                    marketplace["plugins"][1],
+                    {
+                        "name": "tokeneconomizer",
+                        "description": (
+                            "Micro-skills learned per repository, tool pruning of "
+                            "tools a repository never uses, and a failure-loop guard."
+                        ),
+                        "source": {
+                            "source": "github",
+                            "repo": "microsoft/TokenEconomizer",
+                            "ref": "main",
+                            "path": "plugin",
+                        },
+                    },
+                )
 
     def test_agents_and_skills_match_repository_sources(self):
         source_agents = ROOT / ".github" / "agents"
@@ -85,16 +101,26 @@ class PluginTests(unittest.TestCase):
             source["mcpServers"]["github"]["url"],
         )
 
-    def test_plugin_includes_playwright_and_nx_mcp_servers(self):
+    def test_plugin_includes_browser_and_nx_mcp_servers(self):
         bundled = json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
         servers = bundled["mcpServers"]
-        self.assertEqual(set(servers), {"github", "playwright", "nx"})
+        self.assertEqual(
+            set(servers), {"github", "playwright", "chrome-devtools", "nx"}
+        )
         self.assertEqual(
             servers["playwright"],
             {
                 "type": "stdio",
                 "command": "npx",
                 "args": ["-y", "@playwright/mcp@latest"],
+            },
+        )
+        self.assertEqual(
+            servers["chrome-devtools"],
+            {
+                "type": "stdio",
+                "command": "npx",
+                "args": ["-y", "chrome-devtools-mcp@latest"],
             },
         )
         self.assertEqual(

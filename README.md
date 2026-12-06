@@ -13,7 +13,7 @@ copilot plugin install 'piotrmaliga-git/ai-sdlc:plugin'
 copilot plugin list
 ```
 
-Direct installs are deprecated by Copilot CLI. For a marketplace installation that avoids the deprecation warning, see the [plugin installation guide](plugin/README.md). Start a new Copilot session in your project after installation. The guide also covers troubleshooting, VS Code, the GitHub Copilot app, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
+Direct installs are deprecated by Copilot CLI. For a marketplace installation that avoids the deprecation warning, see the [plugin installation guide](plugin/README.md). The marketplace also lists TokenEconomizer as an optional, separately installed companion plugin. Start a new Copilot session in your project after installation. The guide also covers troubleshooting, VS Code, the GitHub Copilot app, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
 
 ## What’s included
 
@@ -39,14 +39,14 @@ Evaluators are scenario-based checks, not agent runners. They inspect artifacts 
 
 ## MCP server catalog
 
-The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures the Playwright and Nx servers.
+The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures Playwright, Chrome DevTools, and Nx.
 
 | Server | Use in AI SDLC | Setup |
 |---|---|---|---|
 | [GitHub MCP server](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | Shared configuration; authentication and policy approval may be needed. |
 | [Pylance Python support](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | VS Code extension; Pylance is not an MCP server and is not bundled by the plugin. |
 | [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Bundled by the plugin; requires Node.js 20+ and a browser. |
-| [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Optional; Node.js LTS, npm, and Chrome. |
+| [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Bundled by the plugin; requires Node.js LTS, npm, and Chrome. |
 | [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Bundled by the plugin; requires an Nx workspace (Nx 21.4+). This repository is not an Nx workspace. |
 
 No Python MCP server is currently specified; Pylance is available as VS Code language support, not as an MCP server. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
