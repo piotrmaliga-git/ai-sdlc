@@ -4,6 +4,17 @@ Reusable GitHub Copilot agents, skills, and scenario-based evaluators for AI-ass
 
 This repository provides workflow guidance and test harnesses—not a software product or application. Use the agents to coordinate and implement scoped work, the skills for repeatable development tasks, and the evaluators to inspect the artifacts produced in controlled scenarios.
 
+## Install the ai-sdlc plugin
+
+The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and read-only GitHub MCP configuration for supported GitHub Copilot clients. From this checkout, install it with GitHub Copilot CLI:
+
+```powershell
+copilot plugin marketplace add .\plugin
+copilot plugin install ai-sdlc@ai-sdlc-marketplace
+```
+
+See the [plugin installation guide](plugin/README.md) for VS Code, the GitHub Copilot app, verification, prerequisites, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
+
 ## What’s included
 
 ### Agents

@@ -1,0 +1,88 @@
+"""Check that the distributable plugin stays aligned with its source."""
+
+import json
+import unittest
+from pathlib import Path
+
+
+PLUGIN = Path(__file__).resolve().parent
+ROOT = PLUGIN.parent
+
+
+class PluginTests(unittest.TestCase):
+    def test_manifest_and_marketplace(self):
+        manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
+        marketplace = json.loads(
+            (PLUGIN / ".github" / "plugin" / "marketplace.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(
+            manifest["$schema"],
+            "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        )
+        self.assertEqual(manifest["name"], "ai-sdlc")
+        entry = marketplace["plugins"][0]
+        self.assertEqual(entry["name"], manifest["name"])
+        self.assertEqual(entry["version"], manifest["version"])
+        self.assertEqual((PLUGIN / entry["source"]).resolve(), PLUGIN)
+
+    def test_agents_and_skills_match_repository_sources(self):
+        source_agents = ROOT / ".github" / "agents"
+        bundled_agents = PLUGIN / "com.github.copilot" / "agents"
+        agents = sorted(source_agents.glob("*.agent.md"))
+        self.assertTrue(agents)
+        self.assertEqual(
+            {path.name for path in agents},
+            {path.name for path in bundled_agents.glob("*.agent.md")},
+        )
+        for path in agents:
+            with self.subTest(agent=path.name):
+                self.assertEqual(path.read_bytes(), (bundled_agents / path.name).read_bytes())
+
+        source_skills = sorted((ROOT / ".github" / "skills").rglob("SKILL.md"))
+        bundled_skills = PLUGIN / "skills"
+        self.assertTrue(source_skills)
+        self.assertEqual(
+            {path.parent.name for path in source_skills},
+            {path.parent.name for path in bundled_skills.glob("*/SKILL.md")},
+        )
+        self.assertEqual(len(source_skills), len({path.parent.name for path in source_skills}))
+        for path in source_skills:
+            with self.subTest(skill=path.parent.name):
+                source_dir = path.parent
+                bundled_dir = bundled_skills / source_dir.name
+                source_files = {
+                    item.relative_to(source_dir)
+                    for item in source_dir.rglob("*")
+                    if item.is_file()
+                }
+                bundled_files = {
+                    item.relative_to(bundled_dir)
+                    for item in bundled_dir.rglob("*")
+                    if item.is_file()
+                }
+                self.assertEqual(source_files, bundled_files)
+                for relative_path in source_files:
+                    self.assertEqual(
+                        (source_dir / relative_path).read_bytes(),
+                        (bundled_dir / relative_path).read_bytes(),
+                    )
+
+    def test_github_mcp_preserves_read_only_endpoint(self):
+        source = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+        bundled = json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            bundled["$schema"],
+            "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+        )
+        self.assertEqual(set(bundled["mcpServers"]), set(source["mcpServers"]))
+        self.assertEqual(bundled["mcpServers"]["github"]["type"], "streamable-http")
+        self.assertEqual(
+            bundled["mcpServers"]["github"]["url"],
+            source["mcpServers"]["github"]["url"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
