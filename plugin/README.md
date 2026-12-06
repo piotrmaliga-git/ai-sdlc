@@ -4,7 +4,18 @@ This is an [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/custo
 
 ## Install locally
 
-Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli), then run from the root of this checkout:
+Install Git and [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). To use the plugin in another repository, clone ai-sdlc to a persistent location, then register its `plugin` directory. For example, in PowerShell:
+
+```powershell
+git clone https://github.com/piotrmaliga-git/ai-sdlc.git "$HOME\ai-sdlc"
+copilot plugin marketplace add "$HOME\ai-sdlc\plugin"
+copilot plugin install ai-sdlc@ai-sdlc-marketplace
+copilot plugin list
+```
+
+If `"$HOME\ai-sdlc"` already exists, skip the clone and use the absolute path to your existing ai-sdlc checkout's `plugin` directory in the marketplace command. Quote paths containing spaces. You can run these commands while in your own project; the plugin directory does not need to be copied into it.
+
+Alternatively, if you are already in the root of an ai-sdlc checkout, use the relative path:
 
 ```powershell
 copilot plugin marketplace add .\plugin
@@ -12,7 +23,9 @@ copilot plugin install ai-sdlc@ai-sdlc-marketplace
 copilot plugin list
 ```
 
-The local marketplace loads the plugin from this checkout; keep it available and start a new session after changes. To remove it, run `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
+The local marketplace loads the plugin from this checkout; keep it available and start a new Copilot session in your project. Start a new session after plugin changes as well. To remove it, run `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
+
+If adding the marketplace reports that the local path does not exist, check that it points to the `plugin` directory **inside the ai-sdlc checkout**, not inside your project. For example, use `Test-Path "$HOME\ai-sdlc\plugin"` and substitute your actual checkout path if needed. If adding the marketplace fails, the subsequent install will also fail with `Marketplace "ai-sdlc-marketplace" not found`; fix the path and rerun the add and install commands.
 
 ### VS Code
 
