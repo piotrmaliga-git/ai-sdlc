@@ -4,6 +4,16 @@
     "github": {
       "type": "streamable-http",
       "url": "https://api.githubcopilot.com/mcp/readonly"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "nx": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["nx", "mcp"]
     }
   }
 }

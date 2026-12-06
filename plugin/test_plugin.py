@@ -76,11 +76,31 @@ class PluginTests(unittest.TestCase):
             bundled["$schema"],
             "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         )
-        self.assertEqual(set(bundled["mcpServers"]), set(source["mcpServers"]))
         self.assertEqual(bundled["mcpServers"]["github"]["type"], "streamable-http")
         self.assertEqual(
             bundled["mcpServers"]["github"]["url"],
             source["mcpServers"]["github"]["url"],
+        )
+
+    def test_plugin_includes_playwright_and_nx_mcp_servers(self):
+        bundled = json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
+        servers = bundled["mcpServers"]
+        self.assertEqual(set(servers), {"github", "playwright", "nx"})
+        self.assertEqual(
+            servers["playwright"],
+            {
+                "type": "stdio",
+                "command": "npx",
+                "args": ["-y", "@playwright/mcp@latest"],
+            },
+        )
+        self.assertEqual(
+            servers["nx"],
+            {
+                "type": "stdio",
+                "command": "npx",
+                "args": ["nx", "mcp"],
+            },
         )
 
 
