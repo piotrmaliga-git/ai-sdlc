@@ -37,7 +37,7 @@ Evaluators are scenario-based checks, not agent runners. They inspect artifacts 
 The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures Playwright, Chrome DevTools, and Nx.
 
 | Server | Use in AI SDLC | Setup |
-|---|---|---|---|
+|---|---|---|
 | [GitHub MCP server](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | Shared configuration; authentication and policy approval may be needed. |
 | [Pylance Python support](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | VS Code extension; Pylance is not an MCP server and is not bundled by the plugin. |
 | [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Bundled by the plugin; requires Node.js 20+ and a browser. |
