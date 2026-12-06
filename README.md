@@ -1,89 +1,105 @@
 # AI SDLC
 
-Reusable GitHub Copilot agents, skills, and scenario-based evaluators for AI-assisted software development.
+Reusable GitHub Copilot **agents**, **skills**, and **scenario-based evaluators** for AI-assisted software development.
 
-This repository provides workflow guidance and test harnesses—not a software product or application. Use the agents to coordinate and implement scoped work, the skills for repeatable development tasks, and the evaluators to inspect the artifacts produced in controlled scenarios.
+This repository is a toolkit, not an application. It contains workflow instructions and the tests that check them.
 
-## Install the ai-sdlc plugin
+## Contents
 
-The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and MCP configuration for supported GitHub Copilot clients. Follow the [installation guide for Windows, Linux, and macOS](plugin/README.md#install-from-the-marketplace) to install it from the online marketplace. No local clone is needed.
+- [Quick start](#quick-start)
+- [What is included](#what-is-included)
+- [Project documents the agents expect](#project-documents-the-agents-expect)
+- [MCP servers](#mcp-servers)
+- [Development and testing](#development-and-testing)
+- [Evaluating an agent or skill](#evaluating-an-agent-or-skill)
+- [Limitations](#limitations)
 
-The guide also covers MCP requirements, troubleshooting, VS Code, the GitHub Copilot app, and project-specific limitations. The marketplace lists TokenEconomizer as an optional, separately installed companion plugin. The evaluation harness remains in this repository rather than being installed by the plugin.
+## Quick start
 
-## What’s included
+**Option A: install the plugin (recommended).** No clone is needed. Follow the step-by-step [installation guide in the plugin README](plugin/README.md#install-from-the-marketplace) for Windows, Linux, and macOS.
+
+**Option B: use this repository directly.**
+
+1. Open it in a Copilot client that supports repository agents and skills.
+2. Check that the agent or skill you need is available. If you need GitHub context, also check that the GitHub MCP server connects.
+3. Give the agent a clearly scoped task. The Orchestrator plans and delegates; the Executor implements the approved handoff.
+4. Review the changes and the reported evidence. The agents do not replace code review or your acceptance checks.
+
+## What is included
 
 ### Agents
 
-- [Orchestrator](.github/agents/orchestrator.agent.md) coordinates substantial implementation requests: clarifies requirements, plans and delegates bounded work, integrates results, and reports verified evidence.
-- [Executor](.github/agents/executor.agent.md) implements an approved handoff, runs focused checks, and reports changes and results back to the Orchestrator.
+| Agent | Purpose |
+|---|---|
+| [Orchestrator](.github/agents/orchestrator.agent.md) | Clarifies requirements, plans and delegates bounded work, integrates results, and reports verified evidence. |
+| [Executor](.github/agents/executor.agent.md) | Implements an approved handoff, runs focused checks, and reports changes and results to the Orchestrator. |
 
 ### Skills
 
-The skills provide focused guidance for common development workflows:
-
-- **Git:** [branch naming](.github/skills/git/branch-naming/SKILL.md), [commits](.github/skills/git/commit-changes/SKILL.md), and [pushing changes](.github/skills/git/push-changes/SKILL.md).
-- **GitHub:** [pull request descriptions](.github/skills/github/pull-request-description/SKILL.md), including use of the repository’s PR template and verified validation evidence.
-- **Playwright:** [E2E tests](.github/skills/playwright/e2e/SKILL.md) and [screenshot evidence](.github/skills/playwright/screenshot-evidence/SKILL.md), following the project’s documented testing and visual-review requirements.
+| Area | Skills |
+|---|---|
+| Git | [branch naming](.github/skills/git/branch-naming/SKILL.md), [commits](.github/skills/git/commit-changes/SKILL.md), [pushing changes](.github/skills/git/push-changes/SKILL.md) |
+| GitHub | [pull request descriptions](.github/skills/github/pull-request-description/SKILL.md) (uses the PR template and verified evidence) |
+| Playwright | [E2E tests](.github/skills/playwright/e2e/SKILL.md), [screenshot evidence](.github/skills/playwright/screenshot-evidence/SKILL.md) |
 
 ### Evaluators
 
-- [Agent evaluators](tests/agents/README.md) cover Executor and Orchestrator scenarios, including scoped implementation, information requests, and delegation.
-- [Skill evaluators](tests/skills/README.md) cover task-specific workflows and evaluate observable outputs in disposable repositories.
+- [Agent evaluators](tests/agents/README.md): Executor and Orchestrator scenarios (scoped implementation, information requests, delegation).
+- [Skill evaluators](tests/skills/README.md): task-specific workflows, checked through observable output in disposable repositories.
 
-Evaluators are scenario-based checks, not agent runners. They inspect artifacts and identify items that need human review; they do not prove that Copilot loaded a particular agent or skill, performed a delegation, or ran a reported command.
-
-## MCP server catalog
-
-The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures Playwright and Chrome DevTools (version-pinned).
-
-| Server | Use in AI SDLC | Setup |
-|---|---|---|
-| [GitHub MCP server](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | Shared configuration; authentication and policy approval may be needed. |
-| [Pylance Python support](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | VS Code extension; Pylance is not an MCP server and is not bundled by the plugin. |
-| [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Bundled by the plugin; requires Node.js 20+ and a browser. |
-| [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Bundled by the plugin; requires Node.js LTS, npm, and Chrome. |
-| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Optional, not bundled; add manually to a project's MCP configuration (`npx nx mcp`). Requires an Nx workspace (Nx 21.4+). This repository is not an Nx workspace. |
-
-No Python MCP server is currently specified; Pylance is available as VS Code language support, not as an MCP server. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
+Evaluators inspect artifacts and flag items for human review. They do not run Copilot, so they cannot prove that an agent or skill was loaded, that delegation happened, or that a reported command ran.
 
 ## Project documents the agents expect
 
-The Orchestrator and Executor agents (and the `commit-changes` skill) refer to project-specific documents such as `docs/implementation-plan.md` and `docs/technical/technical-requirements.md`. These are **not included in this repository**; supply them in the target project. When they are missing, the agents are instructed to report it and continue from the user's request and the repository's own conventions.
+The agents and the `commit-changes` skill refer to project documents such as `docs/implementation-plan.md` and `docs/technical/technical-requirements.md`. **These are not in this repository.** Supply them in the target project. If they are missing, the agents report it and continue from your request and the repository's own conventions.
 
-## Getting started
+## MCP servers
 
-1. Open this repository in a GitHub Copilot environment that supports repository agents and skills.
-2. Confirm the relevant agent or skill is available, and check that the GitHub MCP server connects if your task needs GitHub context.
-3. Give the agent a clearly scoped task. For delegated implementation, the Orchestrator coordinates the work and the Executor handles the approved implementation handoff.
-4. Review the resulting changes, execution trace, and validation evidence. Agent or skill guidance does not replace code review or project-specific acceptance checks.
+The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server. The [plugin](plugin/README.md) also configures Playwright and Chrome DevTools (version-pinned).
 
-## Run the evaluator self-tests
+| Server | Use | Setup |
+|---|---|---|
+| [GitHub](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | In `.mcp.json` and the plugin. Authentication and policy approval may be needed. |
+| [Playwright](https://github.com/microsoft/playwright-mcp) | Explore a running UI and help produce Playwright evidence. | Bundled by the plugin. Needs Node.js 20+ and a browser. |
+| [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect console, network, and performance. | Bundled by the plugin. Needs Node.js LTS, npm, and Chrome. |
+| [Nx](https://nx.dev/docs/features/enhance-ai) | Nx documentation and workspace context. | Optional and not bundled. Add `npx nx mcp` yourself in an Nx 21.4+ workspace; this repository is not one. |
 
-Install Git, Python 3.9 or newer, and [uv](https://docs.astral.sh/uv/getting-started/installation/). From the repository root, run all automated evaluator self-tests:
+Notes:
+
+- [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) is a VS Code extension for Python code intelligence, not an MCP server. It is not bundled.
+- The browser servers matter only when you work on an application, which this repository does not contain.
+- Configuration does not guarantee a server is connected. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
+
+## Development and testing
+
+Requirements: Git, Python 3.9+, and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+Run all self-tests from the repository root:
 
 ```powershell
-uv run --with pytest --with pyyaml python -m pytest tests -q
+uv run --with pytest --with pyyaml python -m pytest plugin\test_plugin.py tests -q
 ```
 
-Run one suite by replacing `tests` with `tests\agents` or `tests\skills`. These self-tests validate the evaluator code and scenarios; they do not launch Copilot or execute an agent or skill scenario.
+To run one suite, replace `tests` with `tests\agents` or `tests\skills`. These tests validate the evaluator code, the scenarios, and plugin consistency. They do not launch Copilot.
 
-The [CI workflow](.github/workflows/skill-tests.yml) runs the self-tests on pushes to `main`, on pull requests targeting `main`, and on manual dispatch.
+Automation:
 
-The [PR setup workflow](.github/workflows/pr-setup.yml) assigns the author and requests reviews from other human contributors when a PR is ready for review. Reviewers must have access to the repository; failed requests are reported in the workflow. On opening a PR, conventional titles beginning with `feat:`, `fix:`, or `docs:` (including scoped forms) receive the existing `enhancement`, `bug`, or `documentation` label, respectively. Other titles are left unlabeled.
+- [CI workflow](.github/workflows/skill-tests.yml): runs the self-tests on pushes to `main`, on pull requests to `main`, and on manual dispatch.
+- [PR setup workflow](.github/workflows/pr-setup.yml): when a PR opens, assigns the author and applies a label for titles starting `feat:` (`enhancement`), `fix:` (`bug`), or `docs:` (`documentation`), including scoped forms. When a PR is ready for review, it requests reviews from other human contributors, who need repository access. Failed requests are reported in the workflow.
 
-## Run an evaluation scenario
+## Evaluating an agent or skill
 
-To evaluate an actual agent or skill attempt, follow the corresponding guide:
+To evaluate a real attempt, follow the guide for what you are testing:
 
 - [Agent evaluation guide](tests/agents/README.md)
 - [Skill evaluation guide](tests/skills/README.md)
 
-Each guide explains how to prepare a **new disposable repository**, run the scenario in the intended Copilot environment, and evaluate its output. Use a fresh fixture for each attempt. The push-changes scenario has additional Node.js/npm requirements and uses a local fixture remote; follow its guide and do not run it against a real checkout.
+Each guide explains how to prepare a **new disposable repository**, run the scenario in your Copilot environment, and evaluate the result. Use a fresh fixture for every attempt. The push-changes scenario also needs Node.js and npm and uses a local fixture remote; never run it against a real checkout.
 
-An automatic pass is not, by itself, a successful evaluation. Review the generated `manual_review` items and execution trace before drawing conclusions. In particular, the current Playwright scenarios check that the missing-application limitation is reported; they do not test a running product UI.
+A passing automatic check is not a successful evaluation by itself. Review the `manual_review` items and the execution trace. The Playwright scenarios only check that the missing-application limitation is reported; they do not test a running UI.
 
-## Scope and limitations
+## Limitations
 
-- This repository contains reusable instructions and evaluator tests, not an application implementation.
-- Scenario checks focus on observable artifacts and expected blocker handling. Human review is required for behavior that cannot be established from those artifacts.
-- Evaluator results should be treated as evidence for a specific scenario and run, not as a general guarantee of agent quality or runtime discovery.
+- This repository holds reusable instructions and evaluator tests, not an application.
+- Checks look at observable artifacts and expected blocker handling. Anything else needs human review.
+- Treat results as evidence for one scenario and run, not as a general guarantee of agent quality or runtime discovery.
