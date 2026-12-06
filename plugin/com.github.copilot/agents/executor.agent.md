@@ -17,7 +17,7 @@ Before editing, confirm the handoff states the outcome, acceptance criteria, in-
 
 ## Execution
 
-1. Read the documents named in the handoff, plus `README.md` and `docs/implementation-plan.md`, and the existing code before changing files. The documentation is authoritative for constraints, structure, conventions, and tests.
+1. Read the documents named in the handoff, plus the project's `README.md` and `docs/implementation-plan.md` when they exist, and the existing code before changing files. If a named document is missing, report it to Orchestrator. The documentation is authoritative for constraints, structure, conventions, and tests.
 2. Make the smallest coherent change that meets the acceptance criteria, following existing patterns.
 3. Preserve unrelated work and respect the handoff's exclusive file ownership; coordinate shared files, installs, outputs, and Git writes with Orchestrator.
 4. Add focused tests only for behavior introduced or fixed.

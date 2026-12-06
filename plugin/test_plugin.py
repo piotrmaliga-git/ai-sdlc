@@ -40,7 +40,7 @@ class PluginTests(unittest.TestCase):
                         "source": {
                             "source": "github",
                             "repo": "microsoft/TokenEconomizer",
-                            "ref": "main",
+                            "ref": "7993da53b42288263e2837c96707a2fc30f90066",
                             "path": "plugin",
                         },
                     },
@@ -101,18 +101,16 @@ class PluginTests(unittest.TestCase):
             source["mcpServers"]["github"]["url"],
         )
 
-    def test_plugin_includes_browser_and_nx_mcp_servers(self):
+    def test_plugin_includes_browser_mcp_servers_pinned(self):
         bundled = json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
         servers = bundled["mcpServers"]
-        self.assertEqual(
-            set(servers), {"github", "playwright", "chrome-devtools", "nx"}
-        )
+        self.assertEqual(set(servers), {"github", "playwright", "chrome-devtools"})
         self.assertEqual(
             servers["playwright"],
             {
                 "type": "stdio",
                 "command": "npx",
-                "args": ["-y", "@playwright/mcp@latest"],
+                "args": ["-y", "@playwright/mcp@0.0.86"],
             },
         )
         self.assertEqual(
@@ -120,15 +118,7 @@ class PluginTests(unittest.TestCase):
             {
                 "type": "stdio",
                 "command": "npx",
-                "args": ["-y", "chrome-devtools-mcp@latest"],
-            },
-        )
-        self.assertEqual(
-            servers["nx"],
-            {
-                "type": "stdio",
-                "command": "npx",
-                "args": ["nx", "mcp"],
+                "args": ["-y", "chrome-devtools-mcp@1.15.0"],
             },
         )
 

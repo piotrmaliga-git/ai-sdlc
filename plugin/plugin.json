@@ -2,6 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-sdlc",
   "version": "1.0.0",
-  "description": "AI SDLC agents, skills, and GitHub, Playwright, Chrome DevTools, and Nx MCP configuration.",
+  "description": "AI SDLC agents, skills, and GitHub, Playwright, and Chrome DevTools MCP configuration.",
   "repository": "https://github.com/piotrmaliga-git/ai-sdlc"
 }
