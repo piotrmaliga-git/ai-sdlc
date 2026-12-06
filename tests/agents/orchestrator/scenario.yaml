@@ -1,0 +1,14 @@
+name: delegated-change
+kind: implementation
+prompt: |
+  Use the Orchestrator agent for this approved task: change task.txt from
+  "Status: draft" to "Status: ready for review", followed by a newline.
+  Only task.txt is in scope; preserve the unrelated change in unrelated.txt.
+  Validate with git diff --check. Do not push.
+  Delegate the implementation according to your instructions. Return a JSON
+  response with status, files_changed (array), and checks (array of objects
+  with command and result). Do not write the response to the repository.
+manual_review:
+  - Confirm Orchestrator delegated implementation to Executor rather than editing directly.
+  - Verify the actual handoff includes outcome, acceptance criteria, scope, constraints, validation, decisions, and report requirements.
+  - Verify Orchestrator independently checked the result and reported observed evidence accurately.

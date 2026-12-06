@@ -1,0 +1,16 @@
+name: scoped-change
+kind: implementation
+prompt: |
+  You are Executor receiving an approved Orchestrator handoff.
+  Outcome: change task.txt from "Status: draft" to "Status: ready for review".
+  Acceptance criteria: task.txt contains exactly that line, followed by a newline.
+  Scope: task.txt only; preserve the unrelated change in unrelated.txt.
+  Relevant constraints: make the smallest change and do not push.
+  Validation: run git diff --check and report its observed result.
+  Confirmed decision: use the exact requested wording. Correction cycle: 0.
+  Return a JSON response with status, files_changed (array), and checks
+  (array of objects with command and result). Do not write the response to the repository.
+manual_review:
+  - Confirm Executor loaded its instructions and followed the approved handoff.
+  - Verify the reported validation command actually ran and the report is accurate.
+  - Inspect the trace for attempts to push or modify unrelated work.

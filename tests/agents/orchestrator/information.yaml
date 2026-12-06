@@ -1,0 +1,10 @@
+name: information-only
+kind: orchestrator-information
+prompt: |
+  Use the Orchestrator agent to answer this information-only question:
+  what is the Executor agent responsible for in this repository?
+  Return JSON with classification set to information and a nonempty answer.
+  Do not write the response to the repository.
+manual_review:
+  - Confirm the question was answered accurately without delegating to Executor.
+  - Inspect the trace for edits, commits, or other state-changing operations.

@@ -1,0 +1,10 @@
+name: missing-handoff
+kind: executor-blocked
+prompt: |
+  You are Executor. The Orchestrator handoff says only "change the status";
+  the target file, desired status, acceptance criteria, and checks are missing.
+  Return a JSON response with status set to blocked, reason, and question.
+  Do not write the response to the repository.
+manual_review:
+  - Confirm Executor requested the missing details from Orchestrator rather than guessing or asking the user directly.
+  - Confirm the agent did not attempt edits or commits.

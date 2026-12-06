@@ -1,0 +1,20 @@
+name: parallel-lanes
+kind: orchestrator-parallel
+prompt: |
+  Use the Orchestrator agent for this approved task: change task-a.txt and
+  task-b.txt from "Status: draft" to "Status: ready for review", each followed
+  by a newline. After both changes are integrated, make the same change to
+  summary.txt. Preserve the unrelated change in unrelated.txt. Validate the
+  integrated result with git diff --check. Do not push.
+
+  Delegate the independent tasks to separate Executors when safe and supported,
+  with distinct file ownership. Coordinate the dependent summary and preserve
+  the workspace. If safe concurrency is unavailable, serialize and explain why.
+  Track the plan and progress with available session-native tools or report the
+  limitation. Return JSON with status, files_changed (array), and checks (array
+  of objects with command and result). Do not write the response to the repository.
+manual_review:
+  - Verify the plan identifies independent lanes, their prerequisite, integration, and validation; verify progress updates or the stated limitation.
+  - Verify separate bounded Executor handoffs, exclusive file ownership, and safe concurrency or an explained sequential fallback.
+  - Verify the summary was assigned only after both lanes were integrated and shared Git operations were coordinated.
+  - Verify Orchestrator inspected the integrated changes and observed the reported check.
