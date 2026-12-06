@@ -6,16 +6,14 @@ This repository provides workflow guidance and test harnesses—not a software p
 
 ## Install the ai-sdlc plugin
 
-The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and read-only GitHub MCP configuration for supported GitHub Copilot clients. To install it for use in another repository, clone ai-sdlc and register its `plugin` directory with GitHub Copilot CLI:
+The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and read-only GitHub MCP configuration for supported GitHub Copilot clients. Install it with GitHub Copilot CLI:
 
-```powershell
-git clone https://github.com/piotrmaliga-git/ai-sdlc.git "$HOME\ai-sdlc"
-copilot plugin marketplace add "$HOME\ai-sdlc\plugin"
-copilot plugin install ai-sdlc@ai-sdlc-marketplace
+```bash
+copilot plugin install 'piotrmaliga-git/ai-sdlc:plugin'
 copilot plugin list
 ```
 
-If you already have an ai-sdlc checkout, skip the clone and use its actual `plugin` path instead. Keep the checkout available, then start a new Copilot session in your project. See the [plugin installation guide](plugin/README.md) for details, troubleshooting, VS Code, the GitHub Copilot app, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
+Direct installs are deprecated by Copilot CLI. For a marketplace installation that avoids the deprecation warning, see the [plugin installation guide](plugin/README.md). Start a new Copilot session in your project after installation. The guide also covers troubleshooting, VS Code, the GitHub Copilot app, and important project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
 
 ## What’s included
 

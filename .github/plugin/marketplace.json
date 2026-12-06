@@ -1,0 +1,14 @@
+{
+  "name": "ai-sdlc-marketplace",
+  "owner": {
+    "name": "ai-sdlc"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc",
+      "description": "AI SDLC agents, skills, and read-only GitHub MCP configuration.",
+      "version": "1.0.0",
+      "source": "./plugin"
+    }
+  ]
+}
