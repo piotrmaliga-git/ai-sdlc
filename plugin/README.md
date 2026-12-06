@@ -24,7 +24,7 @@ copilot plugin install tokeneconomizer@ai-sdlc-marketplace
 
 TokenEconomizer requires Python 3.10+ and runs repository hooks after you trust its source and approve the hooks. Review its [installation guide](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) before enabling it; installing ai-sdlc alone does not install or enable TokenEconomizer.
 
-If an older local `ai-sdlc-marketplace` registration points to a missing checkout, remove it with `copilot plugin marketplace remove ai-sdlc-marketplace` before adding the GitHub-hosted marketplace. If it has an installed marketplace plugin, uninstall that first with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`. To remove the new installation later, use the same uninstall and marketplace removal commands.
+If an older local `ai-sdlc-marketplace` registration points to a missing checkout, try `copilot plugin marketplace remove ai-sdlc-marketplace --force` before adding the GitHub-hosted marketplace. This also uninstalls plugins associated with that marketplace. Continue only if removal succeeds. To remove an installation later, uninstall its plugins with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace` and unregister the marketplace with `copilot plugin marketplace remove ai-sdlc-marketplace`.
 
 ### VS Code
 
