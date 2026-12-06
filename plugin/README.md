@@ -8,12 +8,11 @@ An [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customization
 - Six skills: `branch-naming`, `commit-changes`, `push-changes`, `pull-request-description`, `e2e`, and `screenshot-evidence`.
 - MCP configuration for the read-only GitHub endpoint, plus Playwright and Chrome DevTools (both pinned to specific versions).
 
-The marketplace also lists [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) as a separate, optional companion plugin. It is never installed together with ai-sdlc.
+The marketplace also lists [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) as a required companion plugin. It is installed separately, as a mandatory step of the [installation guide](#install-from-the-marketplace).
 
 ## Contents
 
 - [Install from the marketplace](#install-from-the-marketplace)
-- [Optional: TokenEconomizer](#optional-tokeneconomizer)
 - [Troubleshooting and removal](#troubleshooting-and-removal)
 - [VS Code and the Copilot app](#vs-code-and-the-copilot-app)
 - [Verify and use](#verify-and-use)
@@ -59,12 +58,11 @@ Run these commands one at a time (PowerShell on Windows, a terminal on Linux or 
 ```bash
 copilot plugin marketplace add piotrmaliga-git/ai-sdlc
 copilot plugin install ai-sdlc@ai-sdlc-marketplace
-copilot plugin list
 ```
 
-Confirm that `ai-sdlc` is listed. Then start a new Copilot session and use `/env` to see the loaded components.
+### 4. Install TokenEconomizer (required)
 
-## Optional: TokenEconomizer
+TokenEconomizer is a required companion plugin and must be installed separately. Installing ai-sdlc does not install it.
 
 ```bash
 copilot plugin install tokeneconomizer@ai-sdlc-marketplace
@@ -72,10 +70,18 @@ copilot plugin install tokeneconomizer@ai-sdlc-marketplace
 
 TokenEconomizer needs Python 3.10+ and runs repository hooks once you trust its source and approve them. Read its [installation guide](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) first.
 
+### 5. Verify the installation
+
+```bash
+copilot plugin list
+```
+
+Confirm that both `ai-sdlc` and `tokeneconomizer` are listed. Then start a new Copilot session and use `/env` to see the loaded components.
+
 ## Troubleshooting and removal
 
 - **Stale marketplace registration** (an older local `ai-sdlc-marketplace` pointing to a missing checkout): run `copilot plugin marketplace remove ai-sdlc-marketplace --force`, then add the GitHub marketplace again. This also uninstalls plugins from that marketplace, so continue only if removal succeeds.
-- **Uninstall:** `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
+- **Uninstall:** `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace` and `copilot plugin uninstall tokeneconomizer@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
 
 ## VS Code and the Copilot app
 
@@ -87,7 +93,7 @@ TokenEconomizer needs Python 3.10+ and runs repository hooks once you trust its 
 
 In a fresh session, check that:
 
-- the plugin is enabled;
+- the plugins `ai-sdlc` and `tokeneconomizer` are enabled;
 - the Orchestrator and Executor agents and the six skills appear;
 - the GitHub, Playwright, and Chrome DevTools MCP servers are available.
 
