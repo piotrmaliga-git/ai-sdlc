@@ -2,30 +2,19 @@
 
 This is an [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customizations/plugins) package for supported Copilot clients. It includes the repository's Orchestrator and Executor agents, all six skills, the read-only GitHub MCP endpoint, and the Playwright and Nx MCP servers. The agents are Copilot-specific; skills and MCP configuration use the portable format.
 
-## Install locally
+## Install from the marketplace
 
-Install Git and [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). To use the plugin in another repository, clone ai-sdlc to a persistent location, then register its `plugin` directory. For example, in PowerShell:
+Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli), then register the GitHub-hosted marketplace once and install the plugin:
 
-```powershell
-git clone https://github.com/piotrmaliga-git/ai-sdlc.git "$HOME\ai-sdlc"
-copilot plugin marketplace add "$HOME\ai-sdlc\plugin"
+```bash
+copilot plugin marketplace add piotrmaliga-git/ai-sdlc
 copilot plugin install ai-sdlc@ai-sdlc-marketplace
 copilot plugin list
 ```
 
-If `"$HOME\ai-sdlc"` already exists, skip the clone and use the absolute path to your existing ai-sdlc checkout's `plugin` directory in the marketplace command. Quote paths containing spaces. You can run these commands while in your own project; the plugin directory does not need to be copied into it.
+You can run these commands while in your own project; no local ai-sdlc checkout is needed. Start a new Copilot session after installing or updating the plugin.
 
-Alternatively, if you are already in the root of an ai-sdlc checkout, use the relative path:
-
-```powershell
-copilot plugin marketplace add .\plugin
-copilot plugin install ai-sdlc@ai-sdlc-marketplace
-copilot plugin list
-```
-
-The local marketplace loads the plugin from this checkout; keep it available and start a new Copilot session in your project. Start a new session after plugin changes as well. To remove it, run `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
-
-If adding the marketplace reports that the local path does not exist, check that it points to the `plugin` directory **inside the ai-sdlc checkout**, not inside your project. For example, use `Test-Path "$HOME\ai-sdlc\plugin"` and substitute your actual checkout path if needed. If adding the marketplace fails, the subsequent install will also fail with `Marketplace "ai-sdlc-marketplace" not found`; fix the path and rerun the add and install commands.
+If an older local `ai-sdlc-marketplace` registration points to a missing checkout, remove it with `copilot plugin marketplace remove ai-sdlc-marketplace` before adding the GitHub-hosted marketplace. If it has an installed marketplace plugin, uninstall that first with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`. To remove the new installation later, use the same uninstall and marketplace removal commands.
 
 ### VS Code
 
@@ -33,7 +22,7 @@ Open **Chat: Open Customizations**, choose the **Copilot** harness, and inspect 
 
 ### GitHub Copilot app
 
-Open **Customize** > **Installed** and check whether `ai-sdlc` is available and enabled after the CLI installation. The app's documented installation path is a marketplace: if the local CLI marketplace is not available in the app, publish the *contents* of `plugin` as a separate Git repository, including `.github/plugin/marketplace.json`, and add that repository's GitHub URL or Git URL through **Customize** > marketplace settings. Then search for `ai-sdlc` and select **Install**. The catalog is inside `plugin`, not at this repository's root, so adding `piotrmaliga-git/ai-sdlc` itself as a marketplace will not find this catalog.
+Open **Customize** > **Installed** and check whether `ai-sdlc` is available and enabled after the CLI installation. If the CLI marketplace is not available in the app, add `https://github.com/piotrmaliga-git/ai-sdlc` through **Customize** > marketplace settings. Then search for `ai-sdlc` and select **Install**.
 
 ## Verify and use
 
@@ -45,7 +34,7 @@ The optional Pylance Python language support and Chrome DevTools MCP described i
 
 ## Maintain the package
 
-The source of truth is `.github/agents/`, `.github/skills/`, and `.mcp.json` at the repository root. When changing them, copy the changed agent or entire skill directory into the corresponding plugin location, keeping skills as immediate subdirectories of `plugin/skills/`. Keep the GitHub endpoint in `plugin/mcp.json` aligned with `.mcp.json`; the plugin also bundles optional Playwright and Nx stdio servers. Update the version in both manifests when releasing a new package. Run from the repository root:
+The source of truth is `.github/agents/`, `.github/skills/`, and `.mcp.json` at the repository root. When changing them, copy the changed agent or entire skill directory into the corresponding plugin location, keeping skills as immediate subdirectories of `plugin/skills/`. Keep the GitHub endpoint in `plugin/mcp.json` aligned with `.mcp.json`; the plugin also bundles optional Playwright and Nx stdio servers. Update the version in the plugin manifest and both marketplace catalogs when releasing a new package. Run from the repository root:
 
 ```powershell
 uv run --with pytest --with pyyaml python -m pytest plugin\test_plugin.py tests -q

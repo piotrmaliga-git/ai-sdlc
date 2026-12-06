@@ -12,20 +12,23 @@ ROOT = PLUGIN.parent
 class PluginTests(unittest.TestCase):
     def test_manifest_and_marketplace(self):
         manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
-        marketplace = json.loads(
-            (PLUGIN / ".github" / "plugin" / "marketplace.json").read_text(
-                encoding="utf-8"
-            )
-        )
         self.assertEqual(
             manifest["$schema"],
             "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         )
         self.assertEqual(manifest["name"], "ai-sdlc")
-        entry = marketplace["plugins"][0]
-        self.assertEqual(entry["name"], manifest["name"])
-        self.assertEqual(entry["version"], manifest["version"])
-        self.assertEqual((PLUGIN / entry["source"]).resolve(), PLUGIN)
+        for root in (ROOT, PLUGIN):
+            with self.subTest(marketplace_root=root):
+                marketplace = json.loads(
+                    (root / ".github" / "plugin" / "marketplace.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                self.assertEqual(marketplace["name"], "ai-sdlc-marketplace")
+                entry = marketplace["plugins"][0]
+                self.assertEqual(entry["name"], manifest["name"])
+                self.assertEqual(entry["version"], manifest["version"])
+                self.assertEqual((root / entry["source"]).resolve(), PLUGIN)
 
     def test_agents_and_skills_match_repository_sources(self):
         source_agents = ROOT / ".github" / "agents"
