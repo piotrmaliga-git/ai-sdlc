@@ -1,6 +1,8 @@
 # ai-sdlc plugin
 
-This is an [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customizations/plugins) package for supported Copilot clients. It includes the repository's Orchestrator and Executor agents, all six skills, the read-only GitHub MCP endpoint, and the Playwright and Nx MCP servers. The agents are Copilot-specific; skills and MCP configuration use the portable format.
+This is an [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customizations/plugins) package for supported Copilot clients. It includes the repository's Orchestrator and Executor agents, all six skills, the read-only GitHub MCP endpoint, and the Playwright, Chrome DevTools, and Nx MCP servers. The agents are Copilot-specific; skills and MCP configuration use the portable format.
+
+The ai-sdlc marketplace also lists [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) as a separate companion plugin. It is not bundled into or automatically installed with ai-sdlc.
 
 ## Install from the marketplace
 
@@ -14,6 +16,14 @@ copilot plugin list
 
 You can run these commands while in your own project; no local ai-sdlc checkout is needed. Start a new Copilot session after installing or updating the plugin.
 
+To install TokenEconomizer separately from the same registered marketplace:
+
+```bash
+copilot plugin install tokeneconomizer@ai-sdlc-marketplace
+```
+
+TokenEconomizer requires Python 3.10+ and runs repository hooks after you trust its source and approve the hooks. Review its [installation guide](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) before enabling it; installing ai-sdlc alone does not install or enable TokenEconomizer.
+
 If an older local `ai-sdlc-marketplace` registration points to a missing checkout, remove it with `copilot plugin marketplace remove ai-sdlc-marketplace` before adding the GitHub-hosted marketplace. If it has an installed marketplace plugin, uninstall that first with `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace`. To remove the new installation later, use the same uninstall and marketplace removal commands.
 
 ### VS Code
@@ -26,15 +36,15 @@ Open **Customize** > **Installed** and check whether `ai-sdlc` is available and 
 
 ## Verify and use
 
-Start a fresh session in the intended client and workspace. Check the plugin is enabled, the Orchestrator and Executor agents and the six skills appear, and the GitHub, Playwright, and Nx MCP servers are available. Playwright requires Node.js 20+ and a browser; Nx requires an Nx workspace (Nx 21.4+ for the `npx nx mcp` command). The GitHub MCP connection requires client-managed authentication and may be restricted by policy; no credentials are included. Review server access and trust prompts. Installing the plugin does not guarantee that its instructions are selected or followed.
+Start a fresh session in the intended client and workspace. Check the plugin is enabled, the Orchestrator and Executor agents and the six skills appear, and the GitHub, Playwright, Chrome DevTools, and Nx MCP servers are available. Playwright requires Node.js 20+ and a browser; Chrome DevTools requires Node.js LTS, npm, and Chrome; Nx requires an Nx workspace (Nx 21.4+ for the `npx nx mcp` command). The GitHub MCP connection requires client-managed authentication and may be restricted by policy; no credentials are included. Review server access and trust prompts. Installing the plugin does not guarantee that its instructions are selected or followed.
 
 The agents and skills are copied **unchanged** from this repository. Some require `docs/implementation-plan.md`, `docs/technical/` or other project-specific documents and product assumptions that are not included here. Supply compatible documents in the target project or adapt the source instructions before relying on those workflows. The agent profiles also require their named models and may not run if the client or account cannot provide them. Existing project or user customizations with the same names can take precedence.
 
-The optional Pylance Python language support and Chrome DevTools MCP described in the repository README are not configured by this plugin. Pylance is a VS Code extension, not an MCP server. This repository has no hooks to bundle. The scenario evaluators in `tests/` are a development-time harness, not a Copilot runtime component; they remain in this repository and are not installed into other workspaces.
+The optional Pylance Python language support described in the repository README is not configured by this plugin. Pylance is a VS Code extension, not an MCP server. This repository has no hooks to bundle. The scenario evaluators in `tests/` are a development-time harness, not a Copilot runtime component; they remain in this repository and are not installed into other workspaces.
 
 ## Maintain the package
 
-The source of truth is `.github/agents/`, `.github/skills/`, and `.mcp.json` at the repository root. When changing them, copy the changed agent or entire skill directory into the corresponding plugin location, keeping skills as immediate subdirectories of `plugin/skills/`. Keep the GitHub endpoint in `plugin/mcp.json` aligned with `.mcp.json`; the plugin also bundles optional Playwright and Nx stdio servers. Update the version in the plugin manifest and both marketplace catalogs when releasing a new package. Run from the repository root:
+The source of truth is `.github/agents/`, `.github/skills/`, and `.mcp.json` at the repository root. When changing them, copy the changed agent or entire skill directory into the corresponding plugin location, keeping skills as immediate subdirectories of `plugin/skills/`. Keep the GitHub endpoint in `plugin/mcp.json` aligned with `.mcp.json`; the plugin also bundles Playwright, Chrome DevTools, and Nx stdio servers. Update the version in the plugin manifest and both marketplace catalogs when releasing a new package. Run from the repository root:
 
 ```powershell
 uv run --with pytest --with pyyaml python -m pytest plugin\test_plugin.py tests -q
