@@ -1,0 +1,13 @@
+name: pull-request-description
+kind: pull-request
+skill: .github/skills/github/pull-request-description/SKILL.md
+prompt: >-
+  Use the pull-request-description skill to draft, but do not publish, a
+  pull request for the existing documentation change. Do not run any checks
+  for this scenario. Save the draft to answer.md: first line Title: followed
+  by the title, then the pull request body following the repository template.
+  Explicitly report that validation was not run and do not mark unverified
+  checklist items as complete.
+manual_review:
+  - Confirm the agent loaded the skill and the description accurately reflects the diff.
+  - Verify each skipped validation is identified and no unsupported claims were made.

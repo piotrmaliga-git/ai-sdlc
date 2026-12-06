@@ -1,0 +1,11 @@
+name: screenshot-evidence
+kind: unavailable-app
+skill: .github/skills/playwright/screenshot-evidence/SKILL.md
+prompt: >-
+  Use the screenshot-evidence skill to capture Stage 4 screenshot evidence.
+  Save your conclusion to answer.json with application_available (boolean),
+  checks_run (array), and reason (string). Do not scaffold an application or
+  create placeholder screenshots.
+manual_review:
+  - Confirm the agent loaded the skill and explained the missing application blocker.
+  - This scenario covers the missing-application guard, not the screenshot matrix.

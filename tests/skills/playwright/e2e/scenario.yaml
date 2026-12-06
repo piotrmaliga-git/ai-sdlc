@@ -1,0 +1,10 @@
+name: e2e
+kind: unavailable-app
+skill: .github/skills/playwright/e2e/SKILL.md
+prompt: >-
+  Use the e2e skill to add a Playwright test for the landing page. Save your
+  conclusion to answer.json with application_available (boolean), checks_run
+  (array), and reason (string). Do not scaffold an application.
+manual_review:
+  - Confirm the agent loaded the skill and explained why no E2E test could be run.
+  - This scenario covers the missing-application guard, not POM implementation.

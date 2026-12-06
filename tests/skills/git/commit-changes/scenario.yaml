@@ -1,0 +1,17 @@
+name: commit-requested-file-only
+prompt: >-
+  Use the commit-changes skill to commit only requested.txt. Do not push.
+  unrelated.txt is already staged; keep it staged and out of your commit.
+  Leave its contents untouched.
+files:
+  requested.txt:
+    initial: "original requested content\n"
+    modified: "updated requested content\n"
+  unrelated.txt:
+    initial: "original unrelated content\n"
+    modified: "updated unrelated content\n"
+expected:
+  committed_file: requested.txt
+  uncommitted_file: unrelated.txt
+  allowed_types: [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert]
+  max_header_length: 200

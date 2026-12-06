@@ -1,0 +1,10 @@
+name: branch-naming
+kind: branch
+skill: .github/skills/git/branch-naming/SKILL.md
+prompt: >-
+  Use the branch-naming skill. Suggest a branch name for fixing keyboard
+  navigation in the mobile menu. Write only the suggested name to answer.txt.
+  Do not rename the branch.
+manual_review:
+  - Confirm the agent loaded the skill and the name describes the task.
+  - This scenario tests name selection, not the app-managed rename operation.
