@@ -8,7 +8,7 @@ An [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customization
 - Six skills: `branch-naming`, `commit-changes`, `push-changes`, `pull-request-description`, `e2e`, and `screenshot-evidence`.
 - MCP configuration for the read-only GitHub endpoint, plus Playwright and Chrome DevTools (both pinned to specific versions).
 
-The marketplace also lists [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) as a required companion plugin. Install it in addition to ai-sdlc; see step 4 of the [installation guide](#install-from-the-marketplace).
+The marketplace also lists [Microsoft TokenEconomizer](https://github.com/microsoft/TokenEconomizer) as a companion plugin; install it in step 4 of the [installation guide](#install-from-the-marketplace).
 
 ## Contents
 
@@ -62,7 +62,7 @@ copilot plugin install ai-sdlc@ai-sdlc-marketplace
 
 ### 4. Install TokenEconomizer
 
-TokenEconomizer is a required companion plugin. Install it in addition to ai-sdlc, because installing ai-sdlc does not install it automatically.
+TokenEconomizer is a companion plugin. Install it with:
 
 ```bash
 copilot plugin install tokeneconomizer@ai-sdlc-marketplace
