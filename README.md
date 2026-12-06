@@ -39,17 +39,17 @@ Evaluators are scenario-based checks, not agent runners. They inspect artifacts 
 
 ## MCP server catalog
 
-The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the others are optional and can be provided by your editor or user configuration.
+The catalog below covers the server types relevant to these workflows. The shared [`.mcp.json`](.mcp.json) declares only the read-only GitHub server; the distributable plugin also configures the Playwright and Nx servers.
 
 | Server | Use in AI SDLC | Setup |
 |---|---|---|---|
 | [GitHub MCP server](https://github.com/github/github-mcp-server) | Read repository, issue, pull request, and workflow context. | Shared configuration; authentication and policy approval may be needed. |
-| [Pylance MCP server](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | Optional; provided by the Pylance extension in supported VS Code environments. |
-| [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Optional; Node.js 20+ and a browser. |
+| [Pylance Python support](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance) | Inspect Python code, diagnostics, and environments, including the evaluator scripts. | VS Code extension; Pylance is not an MCP server and is not bundled by the plugin. |
+| [Playwright MCP server](https://github.com/microsoft/playwright-mcp) | Explore a running UI and assist with Playwright evidence. | Bundled by the plugin; requires Node.js 20+ and a browser. |
 | [Chrome DevTools MCP server](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Inspect browser console, network, and performance when debugging a UI. | Optional; Node.js LTS, npm, and Chrome. |
-| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Optional; Nx Console or a separately configured Nx MCP server. This repository is not an Nx workspace. |
+| [Nx MCP server](https://nx.dev/docs/features/enhance-ai) | Provide Nx documentation and workspace context for Nx-based projects. | Bundled by the plugin; requires an Nx workspace (Nx 21.4+). This repository is not an Nx workspace. |
 
-This is the project's current MCP catalog; no additional servers are specified. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
+No Python MCP server is currently specified; Pylance is available as VS Code language support, not as an MCP server. The browser servers are useful when working with an application, which this repository does not contain. Configuration does not guarantee a server is connected or accessible to a particular agent. Trust and authenticate servers as needed, review tool requests, and never commit credentials.
 
 ## Getting started
 
