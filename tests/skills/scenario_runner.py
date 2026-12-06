@@ -121,7 +121,7 @@ def check_scenario(scenario, workspace):
         answer = path.read_text(encoding="utf-8").strip() if path.is_file() else ""
         return {
             "conventional_branch_name": bool(re.fullmatch(
-                rf"(?:{ALLOWED_TYPES})/[a-z0-9]+(?:-[a-z0-9]+)*", answer
+                rf"(?:{ALLOWED_TYPES})-[a-z0-9]+(?:-[a-z0-9]+)*", answer
             )),
             "task_keywords": "mobile" in answer and "keyboard" in answer,
         }

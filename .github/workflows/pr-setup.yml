@@ -1,0 +1,55 @@
+name: Set up pull requests
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - name: Assign the author
+        if: github.event.action == 'opened'
+        run: gh api "repos/$GH_REPO/issues/$PR_NUMBER/assignees" -f "assignees[]=$PR_AUTHOR"
+
+      - name: Apply a change-type label
+        if: ${{ always() && github.event.action == 'opened' }}
+        shell: bash
+        run: |
+          pattern='^(feat|fix|docs)(\([^)]+\))?!?:'
+          if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+            echo "No matching change-type label for this title."
+            exit 0
+          fi
+          case "${BASH_REMATCH[1]}" in
+            feat) label=enhancement ;;
+            fix) label=bug ;;
+            docs) label=documentation ;;
+          esac
+          gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" -f "labels[]=$label"
+
+      - name: Request contributor reviews
+        if: ${{ always() && !github.event.pull_request.draft }}
+        shell: bash
+        run: |
+          reviewers=$(gh api --paginate "repos/$GH_REPO/contributors?per_page=100" \
+            --jq ".[] | select(.type == \"User\" and .login != \"$PR_AUTHOR\") | .login")
+          failed=0
+          while IFS= read -r reviewer; do
+            [ -n "$reviewer" ] || continue
+            if ! gh api "repos/$GH_REPO/pulls/$PR_NUMBER/requested_reviewers" -f "reviewers[]=$reviewer"; then
+              echo "::warning::Could not request review from $reviewer; check their repository access."
+              failed=1
+            fi
+          done <<< "$reviewers"
+          exit "$failed"
