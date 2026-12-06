@@ -6,31 +6,9 @@ This repository provides workflow guidance and test harnesses—not a software p
 
 ## Install the ai-sdlc plugin
 
-The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and MCP configuration for supported GitHub Copilot clients. The marketplace is hosted on GitHub; you do not need a local clone.
+The [ai-sdlc plugin](plugin/README.md) packages the agents, skills, and MCP configuration for supported GitHub Copilot clients. Follow the [installation guide for Windows, Linux, and macOS](plugin/README.md#install-from-the-marketplace) to install it from the online marketplace. No local clone is needed.
 
-1. Install [Git](https://git-scm.com/install/windows) and [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). You need a GitHub account with Copilot access. On Windows, install the CLI with PowerShell:
-
-   ```powershell
-   winget install GitHub.Copilot
-   ```
-
-   Open a new PowerShell window and check `copilot --version`.
-
-2. Run `copilot`, enter `/login`, and follow the sign-in prompts. Enter `/exit` to return to the shell.
-
-3. Register the online marketplace and install the plugin. Run each command separately:
-
-   ```powershell
-   copilot plugin marketplace add piotrmaliga-git/ai-sdlc
-   copilot plugin install ai-sdlc@ai-sdlc-marketplace
-   copilot plugin list
-   ```
-
-   Confirm that `ai-sdlc` appears in the list. Start a new Copilot session in your project and use `/env` to inspect loaded components.
-
-If `ai-sdlc-marketplace` is already registered to a missing local path, try `copilot plugin marketplace remove ai-sdlc-marketplace --force` before step 3. This also uninstalls plugins associated with that marketplace. Continue only if removal succeeds.
-
-The marketplace also lists TokenEconomizer as an optional, separately installed companion plugin. See the [plugin installation guide](plugin/README.md) for MCP requirements, troubleshooting, VS Code, the GitHub Copilot app, and project-specific limitations. The evaluation harness remains in this repository rather than being installed by the plugin.
+The guide also covers MCP requirements, troubleshooting, VS Code, the GitHub Copilot app, and project-specific limitations. The marketplace lists TokenEconomizer as an optional, separately installed companion plugin. The evaluation harness remains in this repository rather than being installed by the plugin.
 
 ## What’s included
 

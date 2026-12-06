@@ -6,7 +6,41 @@ The ai-sdlc marketplace also lists [Microsoft TokenEconomizer](https://github.co
 
 ## Install from the marketplace
 
-Install [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli), then register the GitHub-hosted marketplace once and install the plugin:
+You need [Git](https://git-scm.com/install/) and a GitHub account with Copilot access. Install GitHub Copilot CLI for your operating system, then sign in and install the plugin using the shared steps below. No local ai-sdlc checkout is needed.
+
+### 1. Install Copilot CLI
+
+Skip this step if `copilot --version` already works.
+
+**Windows:** In PowerShell, use WinGet:
+
+```powershell
+winget install GitHub.Copilot
+```
+
+Open a new PowerShell window after installation.
+
+**Linux:** In a terminal with `curl` and `bash` installed, run:
+
+```bash
+curl -fsSL https://gh.io/copilot-install | bash
+```
+
+**macOS:** In a terminal with [Homebrew](https://brew.sh/) installed, run:
+
+```bash
+brew install --cask copilot-cli
+```
+
+Check `copilot --version` in your terminal. If the command is not found, follow the [official CLI installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) for alternative installation methods and setup.
+
+### 2. Sign in
+
+Run `copilot`, enter `/login`, and follow the sign-in prompts. Enter `/exit` to return to your terminal. If you are already signed in, you can skip login.
+
+### 3. Install the plugin
+
+Run these commands separately in PowerShell on Windows or a terminal on Linux or macOS:
 
 ```bash
 copilot plugin marketplace add piotrmaliga-git/ai-sdlc
@@ -14,7 +48,9 @@ copilot plugin install ai-sdlc@ai-sdlc-marketplace
 copilot plugin list
 ```
 
-You can run these commands while in your own project; no local ai-sdlc checkout is needed. Start a new Copilot session after installing or updating the plugin.
+Confirm that `ai-sdlc` appears in the list. You can run these commands from your own project. Start a new Copilot session after installing or updating the plugin, then use `/env` to inspect loaded components.
+
+### Troubleshooting and optional plugins
 
 To install TokenEconomizer separately from the same registered marketplace:
 
