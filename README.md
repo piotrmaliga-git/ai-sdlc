@@ -69,6 +69,8 @@ Run one suite by replacing `tests` with `tests\agents` or `tests\skills`. These 
 
 The [CI workflow](.github/workflows/skill-tests.yml) runs the self-tests on pushes to `main`, on pull requests targeting `main`, and on manual dispatch.
 
+The [PR setup workflow](.github/workflows/pr-setup.yml) assigns the author and requests reviews from other human contributors when a PR is ready for review. Reviewers must have access to the repository; failed requests are reported in the workflow. On opening a PR, conventional titles beginning with `feat:`, `fix:`, or `docs:` (including scoped forms) receive the existing `enhancement`, `bug`, or `documentation` label, respectively. Other titles are left unlabeled.
+
 ## Run an evaluation scenario
 
 To evaluate an actual agent or skill attempt, follow the corresponding guide:
