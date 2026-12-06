@@ -2,7 +2,7 @@ name: Set up pull requests
 
 on:
   pull_request_target:
-    types: [opened, ready_for_review]
+    types: [opened, ready_for_review, synchronize, edited]
 
 permissions:
   issues: write
@@ -23,23 +23,43 @@ jobs:
         run: gh api "repos/$GH_REPO/issues/$PR_NUMBER/assignees" -f "assignees[]=$PR_AUTHOR"
 
       - name: Apply a change-type label
-        if: ${{ always() && github.event.action == 'opened' }}
+        if: ${{ always() }}
         shell: bash
         run: |
+          subjects=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/commits" \
+            --jq '.[].commit.message | split("\n")[0]')
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" \
+            --jq '.[].filename')
           pattern='^(feat|fix|docs)(\([^)]+\))?!?:'
-          if [[ ! "$PR_TITLE" =~ $pattern ]]; then
-            echo "No matching change-type label for this title."
-            exit 0
+          enhancement=false
+          bug=false
+          documentation=false
+          while IFS= read -r subject; do
+            if [[ "$subject" =~ $pattern ]]; then
+              case "${BASH_REMATCH[1]}" in
+                feat) enhancement=true ;;
+                fix) bug=true ;;
+                docs) documentation=true ;;
+              esac
+            fi
+          done <<< "$(printf '%s\n%s' "$PR_TITLE" "$subjects")"
+          while IFS= read -r file; do
+            case "$file" in
+              README.md|*/README.md|docs/*) documentation=true ;;
+            esac
+          done <<< "$files"
+          labels=()
+          if $enhancement; then labels+=(-f 'labels[]=enhancement'); fi
+          if $bug; then labels+=(-f 'labels[]=bug'); fi
+          if $documentation; then labels+=(-f 'labels[]=documentation'); fi
+          if ((${#labels[@]})); then
+            gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" "${labels[@]}"
+          else
+            echo "No matching change-type labels."
           fi
-          case "${BASH_REMATCH[1]}" in
-            feat) label=enhancement ;;
-            fix) label=bug ;;
-            docs) label=documentation ;;
-          esac
-          gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" -f "labels[]=$label"
 
       - name: Request contributor reviews
-        if: ${{ always() && !github.event.pull_request.draft }}
+        if: ${{ always() && !github.event.pull_request.draft && (github.event.action == 'opened' || github.event.action == 'ready_for_review') }}
         shell: bash
         run: |
           reviewers=$(gh api --paginate "repos/$GH_REPO/contributors?per_page=100" \

@@ -13,6 +13,14 @@ STEPS = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)[
 MOCK_GH = r"""
 gh() {
   printf 'CALL' >&2; printf ' <%s>' "$@" >&2; printf '\n' >&2
+  if [[ "$*" == *"pulls/42/commits"* ]]; then
+    if [[ "$MOCK_FAIL" == "commits" ]]; then return 1; fi
+    printf '%s\n' "$MOCK_COMMITS"
+  fi
+  if [[ "$*" == *"pulls/42/files"* ]]; then
+    if [[ "$MOCK_FAIL" == "files" ]]; then return 1; fi
+    printf '%s\n' "$MOCK_FILES"
+  fi
   if [[ "$*" == *contributors* ]]; then printf '%s\n' "$MOCK_REVIEWERS"; fi
   if [[ "$*" == *"reviewers[]=blocked"* ]]; then return 1; fi
 }
@@ -27,6 +35,9 @@ def run_step(index, **variables):
         "PR_AUTHOR": "author",
         "PR_TITLE": "unused",
         "MOCK_REVIEWERS": "alice\nbob",
+        "MOCK_COMMITS": "",
+        "MOCK_FILES": "",
+        "MOCK_FAIL": "",
         **variables,
     }
     return subprocess.run(
@@ -53,6 +64,40 @@ def test_unknown_title_is_not_labeled():
     result = run_step(1, PR_TITLE="chore: clean up")
     assert result.returncode == 0
     assert "labels[]=" not in result.stderr
+
+
+def test_labels_from_multiple_commits_and_changed_readme():
+    result = run_step(
+        1,
+        PR_TITLE="Update project",
+        MOCK_COMMITS="feat(core): add feature\nfix: repair issue",
+        MOCK_FILES="plugin/README.md\nplugin/plugin.json",
+    )
+    assert result.returncode == 0
+    for label in ("enhancement", "bug", "documentation"):
+        assert f"labels[]={label}" in result.stderr
+
+
+def test_agent_instruction_file_is_not_automatically_documentation():
+    result = run_step(1, MOCK_FILES=".github/agents/executor.agent.md")
+    assert result.returncode == 0
+    assert "labels[]=documentation" not in result.stderr
+
+
+@pytest.mark.parametrize("failed_call", ["commits", "files"])
+def test_api_failure_is_reported_without_applying_labels(failed_call):
+    result = run_step(1, PR_TITLE="feat: feature", MOCK_FAIL=failed_call)
+    assert result.returncode != 0
+    assert "labels[]=" not in result.stderr
+
+
+def test_label_updates_do_not_repeat_reviewer_requests():
+    workflow = yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    assert set(workflow["on"]["pull_request_target"]["types"]) == {
+        "opened", "ready_for_review", "synchronize", "edited"
+    }
+    assert "github.event.action == 'ready_for_review'" in STEPS[2]["if"]
+    assert "github.event.action == 'opened'" in STEPS[2]["if"]
 
 
 def test_author_is_assigned():
