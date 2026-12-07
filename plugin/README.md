@@ -1,4 +1,4 @@
-# ai-sdlc plugin
+# Nexo AI plugin
 
 An [Agent Plugins 1.0](https://docs.github.com/en/copilot/concepts/customizations/plugins) package for supported Copilot clients.
 
@@ -21,7 +21,7 @@ The marketplace also lists [Microsoft TokenEconomizer](https://github.com/micros
 
 ## Install from the marketplace
 
-You need [Git](https://git-scm.com/install/) and a GitHub account with Copilot access. No local ai-sdlc checkout is needed.
+You need [Git](https://git-scm.com/install/) and a GitHub account with Copilot access. No local Nexo AI checkout is needed.
 
 ### 1. Install Copilot CLI
 
@@ -56,8 +56,8 @@ Run `copilot`, enter `/login`, and follow the prompts. Enter `/exit` to return t
 Run these commands one at a time (PowerShell on Windows, a terminal on Linux or macOS). You can run them from any project.
 
 ```bash
-copilot plugin marketplace add piotrmaliga-git/ai-sdlc
-copilot plugin install ai-sdlc@ai-sdlc-marketplace
+copilot plugin marketplace add piotrmaliga-git/nexo-ai
+copilot plugin install nexo-ai@nexo-ai-marketplace
 ```
 
 ### 4. Install TokenEconomizer
@@ -65,7 +65,7 @@ copilot plugin install ai-sdlc@ai-sdlc-marketplace
 TokenEconomizer is a companion plugin. Install it with:
 
 ```bash
-copilot plugin install tokeneconomizer@ai-sdlc-marketplace
+copilot plugin install tokeneconomizer@nexo-ai-marketplace
 ```
 
 TokenEconomizer needs Python 3.10+ and runs repository hooks once you trust its source and approve them. Read its [installation guide](https://github.com/microsoft/TokenEconomizer/blob/main/plugin/README.md) first.
@@ -76,24 +76,24 @@ TokenEconomizer needs Python 3.10+ and runs repository hooks once you trust its 
 copilot plugin list
 ```
 
-Confirm that both `ai-sdlc` and `tokeneconomizer` are listed. Then start a new Copilot session and use `/env` to see the loaded components.
+Confirm that both `nexo-ai` and `tokeneconomizer` are listed. Then start a new Copilot session and use `/env` to see the loaded components.
 
 ## Troubleshooting and removal
 
-- **Stale marketplace registration** (an older local `ai-sdlc-marketplace` pointing to a missing checkout): run `copilot plugin marketplace remove ai-sdlc-marketplace --force`, then add the GitHub marketplace again. This also uninstalls plugins from that marketplace, so continue only if removal succeeds.
-- **Uninstall:** `copilot plugin uninstall ai-sdlc@ai-sdlc-marketplace` and `copilot plugin uninstall tokeneconomizer@ai-sdlc-marketplace`, then `copilot plugin marketplace remove ai-sdlc-marketplace`.
+- **Stale marketplace registration** (an older local `nexo-ai-marketplace` pointing to a missing checkout): run `copilot plugin marketplace remove nexo-ai-marketplace --force`, then add the GitHub marketplace again. This also uninstalls plugins from that marketplace, so continue only if removal succeeds.
+- **Uninstall:** `copilot plugin uninstall nexo-ai@nexo-ai-marketplace` and `copilot plugin uninstall tokeneconomizer@nexo-ai-marketplace`, then `copilot plugin marketplace remove nexo-ai-marketplace`.
 
 ## VS Code and the Copilot app
 
 **VS Code:** run **Chat: Open Customizations**, choose the **Copilot** harness, and open **Plugins**. Plugins installed by the CLI are discovered automatically. To install manually, choose **+** beside **User** or **Workspace** and enter the absolute path to this `plugin` directory. Enable `chat.plugins.enabled` if needed, then start a new session. Local installs may be cached, so reinstall after editing the package.
 
-**GitHub Copilot app:** open **Customize** > **Installed** and check that `ai-sdlc` is present and enabled. If it is missing, add `https://github.com/piotrmaliga-git/ai-sdlc` in **Customize** > marketplace settings, search for `ai-sdlc`, and select **Install**.
+**GitHub Copilot app:** open **Customize** > **Installed** and check that `nexo-ai` is present and enabled. If it is missing, add `https://github.com/piotrmaliga-git/nexo-ai` in **Customize** > marketplace settings, search for `nexo-ai`, and select **Install**.
 
 ## Verify and use
 
 In a fresh session, check that:
 
-- the plugins `ai-sdlc` and `tokeneconomizer` are enabled;
+- the plugins `nexo-ai` and `tokeneconomizer` are enabled;
 - the Orchestrator and Executor agents and the six skills appear;
 - the GitHub, Playwright, and Chrome DevTools MCP servers are available.
 
