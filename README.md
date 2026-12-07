@@ -1,4 +1,4 @@
-# Nexo AI
+![Nexo AI](assets/nexo-ai-banner.svg)
 
 Reusable GitHub Copilot **agents**, **skills**, and **scenario-based evaluators** for AI-assisted software development.
 
