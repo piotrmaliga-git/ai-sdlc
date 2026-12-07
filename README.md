@@ -1,4 +1,4 @@
-# AI SDLC
+# Nexo AI
 
 Reusable GitHub Copilot **agents**, **skills**, and **scenario-based evaluators** for AI-assisted software development.
 

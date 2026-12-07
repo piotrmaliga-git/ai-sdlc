@@ -16,7 +16,7 @@ class PluginTests(unittest.TestCase):
             manifest["$schema"],
             "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
         )
-        self.assertEqual(manifest["name"], "ai-sdlc")
+        self.assertEqual(manifest["name"], "nexo-ai")
         for root in (ROOT, PLUGIN):
             with self.subTest(marketplace_root=root):
                 marketplace = json.loads(
@@ -24,7 +24,7 @@ class PluginTests(unittest.TestCase):
                         encoding="utf-8"
                     )
                 )
-                self.assertEqual(marketplace["name"], "ai-sdlc-marketplace")
+                self.assertEqual(marketplace["name"], "nexo-ai-marketplace")
                 entry = marketplace["plugins"][0]
                 self.assertEqual(entry["name"], manifest["name"])
                 self.assertEqual(entry["version"], manifest["version"])
